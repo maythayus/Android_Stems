@@ -56,8 +56,8 @@ import com.junkfood.seal.util.AUTO_UPDATE
 import com.junkfood.seal.util.PreferenceUtil
 import com.junkfood.seal.util.ToastUtil
 
-private const val releaseURL = "https://github.com/maythayus/AndroidStems/releases"
-private const val repoUrl = "https://github.com/maythayus/AndroidStems"
+private const val releaseURL = "https://github.com/maythayus/Android_Stems/releases"
+private const val repoUrl = "https://github.com/maythayus/Android_Stems"
 private const val youtubeUrl = "https://www.youtube.com/@maythayus1"
 private const val soundcloudUrl = "https://soundcloud.com/user-807863479-448305626"
 private const val upstreamRepoUrl = "https://github.com/JunkFood02/Seal"

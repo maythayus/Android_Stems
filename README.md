@@ -19,7 +19,7 @@
 
 ## Télécharger
 
-Les APK sont dans les [Releases](https://github.com/maythayus/AndroidStems/releases).
+Les APK sont dans les [Releases](https://github.com/maythayus/Android_Stems/releases).
 
 ## Comment ça marche
 
