@@ -3,10 +3,13 @@ package com.junkfood.seal.stems
 import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
+import android.content.ContentResolver
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.provider.OpenableColumns
 import com.junkfood.seal.App
+import androidx.core.content.IntentCompat
 import com.junkfood.seal.R
 import java.io.File
 import java.nio.FloatBuffer
@@ -65,6 +68,34 @@ object StemSeparation {
 
     fun selectFile(context: Context, path: String, name: String) =
         select(context, Uri.fromFile(File(path)), name)
+
+    private val _openRequests = MutableStateFlow(0)
+
+    /** Incrémenté quand un fichier arrive d'une autre appli : l'écran de séparation doit s'ouvrir. */
+    val openRequests: StateFlow<Int> = _openRequests.asStateFlow()
+
+    /**
+     * Reçoit un fichier audio/vidéo local partagé (« Partager ») ou ouvert (« Ouvrir avec ») depuis
+     * une autre appli. Renvoie false si l'intent ne contient pas de fichier local.
+     */
+    fun handleIntent(context: Context, intent: Intent): Boolean {
+        val type = intent.type ?: intent.data?.let { context.contentResolver.getType(it) }
+        val isMedia = type != null && (type.startsWith("audio/") || type.startsWith("video/"))
+        val uri: Uri =
+            when (intent.action) {
+                Intent.ACTION_SEND ->
+                    if (isMedia) IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+                    else null
+                Intent.ACTION_VIEW ->
+                    intent.data?.takeIf {
+                        isMedia && (it.scheme == ContentResolver.SCHEME_CONTENT || it.scheme == ContentResolver.SCHEME_FILE)
+                    }
+                else -> null
+            } ?: return false
+        select(context, uri)
+        _openRequests.value++
+        return true
+    }
 
     fun cancel() {
         job?.cancel()

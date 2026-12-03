@@ -444,7 +444,7 @@
     <string name="issue_tracker">Suivi des problèmes</string>
     <string name="trouble_shooting_desc">Corriger les erreurs courantes et vérifier les problèmes connus</string>
     <string name="stems_title">Séparer les pistes</string>
-    <string name="stems_intro">Sépare un morceau en voix et instrumental, directement sur ton téléphone, sans Internet. Choisis n\'importe quel fichier audio ou vidéo, ou utilise le bouton Séparer dans l\'historique des téléchargements.</string>
+    <string name="stems_intro">Sépare un morceau en voix et instrumental, directement sur ton téléphone, sans Internet. Choisis n\'importe quel fichier audio ou vidéo, partage-le vers Android Stems depuis une autre appli, ou utilise le bouton Séparer dans l\'historique des téléchargements.</string>
     <string name="stems_model_hint">À la première utilisation, le modèle d\'IA (%1$d Mo) est téléchargé une seule fois.</string>
     <string name="stems_no_file">Aucun fichier sélectionné</string>
     <string name="stems_pick_file">Choisir un fichier</string>

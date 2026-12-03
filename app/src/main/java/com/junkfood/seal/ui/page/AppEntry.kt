@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
@@ -107,6 +108,20 @@ fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
 
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     var currentTopDestination by rememberSaveable { mutableStateOf(currentRoute) }
+
+    // Fichier local reçu d'une autre appli : on ouvre l'écran de séparation.
+    val stemOpenRequests by StemSeparation.openRequests.collectAsStateWithLifecycle()
+    var stemOpenHandled by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(stemOpenRequests) {
+        if (stemOpenRequests == stemOpenHandled) return@LaunchedEffect
+        stemOpenHandled = stemOpenRequests
+        if (navController.currentDestination?.route != Route.STEMS) {
+            navController.navigate(Route.STEMS) {
+                launchSingleTop = true
+                popUpTo(route = Route.HOME)
+            }
+        }
+    }
 
     LaunchedEffect(currentRoute) {
         if (currentRoute in TopDestinations) {
