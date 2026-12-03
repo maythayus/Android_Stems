@@ -451,7 +451,7 @@
         <item quantity="other">%d audios</item>
     </plurals>
     <string name="stems_title">Separate tracks</string>
-    <string name="stems_intro">Splits a song into vocals and instrumental, directly on your phone, without Internet. Pick any audio or video file, or use the Separate button in your download history.</string>
+    <string name="stems_intro">Splits a song into vocals and instrumental, directly on your phone, without Internet. Pick any audio or video file, share one to Android Stems from another app, or use the Separate button in your download history.</string>
     <string name="stems_model_hint">On first use, the AI model (%1$d MB) is downloaded once.</string>
     <string name="stems_no_file">No file selected</string>
     <string name="stems_pick_file">Pick a file</string>
