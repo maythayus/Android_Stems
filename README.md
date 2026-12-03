@@ -4,44 +4,46 @@
 
 # Android Stems
 
-### Télécharge un son, puis sépare la voix du beat — directement sur ton téléphone
+### Download a track, then split the vocals from the beat — right on your phone
+
+[Français](translations/README-fr.md)
 
 </div>
 
-**Android Stems** est une version de [Seal](https://github.com/JunkFood02/Seal) (le téléchargeur audio/vidéo basé sur [yt-dlp](https://github.com/yt-dlp/yt-dlp)) à laquelle j'ai ajouté un **séparateur de pistes par IA** : à partir de n'importe quel morceau, l'appli crée deux fichiers, **Voix** et **Instrumental**.
+**Android Stems** is a version of [Seal](https://github.com/JunkFood02/Seal) (the audio/video downloader built on [yt-dlp](https://github.com/yt-dlp/yt-dlp)) with an added **AI stem separator**: from any song, the app creates two files, **Vocals** and **Instrumental**.
 
-- 🎤 **Voix / Instrumental** : idéal pour le karaoké, les remixes, les samples ou pour bosser une instru.
-- 📴 **100 % sur le téléphone** : rien n'est envoyé sur Internet. Le modèle d'IA (67 Mo) est téléchargé une seule fois au premier usage.
-- 📂 **Tous les fichiers** : MP3, M4A, Opus, WebM, MP4, WAV… depuis l'historique de téléchargement (bouton **Séparer**) ou n'importe quel fichier du téléphone (menu **Séparer les pistes**).
-- 🎧 **Réglé pour la séparation** : par défaut l'appli télécharge l'audio seul, en meilleure qualité et sans réencodage.
-- 💾 Les pistes sont enregistrées en WAV dans `Musique/Android Stems/<titre>/`.
-- 🆓 Gratuit, sans pub, open source (GPL-3.0).
+- 🎤 **Vocals / Instrumental**: great for karaoke, remixes, samples, or practicing over a beat.
+- 📴 **100% on your phone**: nothing is sent over the Internet. The AI model (67 MB) is downloaded only once, the first time you use it.
+- 📂 **Any file**: MP3, M4A, Opus, WebM, MP4, WAV… from your download history (**Separate** button) or any file on your phone (**Separate tracks** menu).
+- 🎧 **Tuned for separation**: by default the app downloads audio only, in the best quality and without re-encoding.
+- 💾 Stems are saved as WAV in `Music/Android Stems/<title>/`.
+- 🆓 Free, no ads, open source (GPL-3.0).
 
-## Télécharger
+## Download
 
-Les APK sont dans les [Releases](https://github.com/maythayus/Android_Stems/releases).
+APKs are available on the [Releases](https://github.com/maythayus/Android_Stems/releases) page.
 
-## Comment ça marche
+## How it works
 
-Le séparateur utilise le modèle **UVR-MDX-NET-Inst_HQ_3** de l'équipe [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) (licence MIT), exécuté avec [ONNX Runtime](https://onnxruntime.ai/). Le morceau est découpé en blocs d'environ 6 secondes, chaque bloc passe en spectrogramme (STFT), le modèle prédit l'instrumental, et la voix est obtenue par soustraction. Le code est dans `app/src/main/java/com/junkfood/seal/stems/`.
+The separator uses the **UVR-MDX-NET-Inst_HQ_3** model from the [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) team (MIT license), run with [ONNX Runtime](https://onnxruntime.ai/). The song is split into chunks of about 6 seconds, each chunk is turned into a spectrogram (STFT), the model predicts the instrumental, and the vocals are obtained by subtraction. The code lives in `app/src/main/java/com/junkfood/seal/stems/`.
 
-## Le créateur
+## The creator
 
-Fait par **maythayus** — retrouve-moi aussi ici :
+Made by **maythayus** — you can also find me here:
 
-- 🎬 YouTube : [@maythayus1](https://www.youtube.com/@maythayus1)
-- 🎵 SoundCloud : [maythayus](https://soundcloud.com/user-807863479-448305626)
-- 💻 Mes autres applis gratuites : [github.com/maythayus](https://github.com/maythayus)
+- 🎬 YouTube: [@maythayus1](https://www.youtube.com/@maythayus1)
+- 🎵 SoundCloud: [maythayus](https://soundcloud.com/user-807863479-448305626)
+- 💻 My other free apps: [github.com/maythayus](https://github.com/maythayus)
 
-## Crédits
+## Credits
 
-- **[JunkFood02](https://github.com/JunkFood02) et tous les contributeurs de [Seal](https://github.com/JunkFood02/Seal)** : toute la partie téléchargement et l'interface viennent de leur travail. L'historique Git de Seal est conservé dans ce dépôt. README d'origine : [README-Seal.md](README-Seal.md).
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) et [youtubedl-android](https://github.com/yausername/youtubedl-android).
-- L'équipe [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) (Anjok07, aufr33) pour le modèle de séparation.
-- [ONNX Runtime](https://github.com/microsoft/onnxruntime) et [JTransforms](https://github.com/wendykierp/JTransforms).
+- **[JunkFood02](https://github.com/JunkFood02) and all the contributors to [Seal](https://github.com/JunkFood02/Seal)**: the whole download side and the interface come from their work. Seal's Git history is kept in this repository. Original README: [README-Seal.md](README-Seal.md).
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [youtubedl-android](https://github.com/yausername/youtubedl-android).
+- The [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) team (Anjok07, aufr33) for the separation model.
+- [ONNX Runtime](https://github.com/microsoft/onnxruntime) and [JTransforms](https://github.com/wendykierp/JTransforms).
 
-## Licence
+## License
 
-[GPL-3.0](LICENSE), comme Seal.
+[GPL-3.0](LICENSE), same as Seal.
 
-> Télécharge uniquement des contenus que tu as le droit de télécharger.
+> Only download content you have the right to download.
